@@ -1,0 +1,51 @@
+name: infra
+
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", ".github/workflows/infra.yml"]
+  pull_request:
+    paths: ["infra/**", ".github/workflows/infra.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # lets the job request a GitHub OIDC token for WIF
+
+env:
+  # Identifiers, not secrets: knowing them gives nothing without a token from this repo.
+  WIF_PROVIDER: projects/370958477874/locations/global/workloadIdentityPools/github/providers/github-actions
+  CI_SERVICE_ACCOUNT: github-ci@feelings-atlas-pmle.iam.gserviceaccount.com
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+
+      - name: terraform validate
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      # Keyless auth: GitHub OIDC token -> STS -> short-lived token for github-ci.
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.CI_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Prove WIF works (read-only)
+        run: |
+          gcloud projects describe feelings-atlas-pmle --format="value(projectId,lifecycleState)"
+          gcloud storage ls gs://feelings-atlas-pmle-tfstate/infra/
