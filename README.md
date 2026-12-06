@@ -9,7 +9,7 @@ Built end-to-end on Google Cloud as practice for the Professional ML Engineer ce
 ## Status
 
 - [x] Step 1: GCP project, budget alert, Terraform foundation, Workload Identity Federation
-- [ ] Step 2: Emotion wheel schema
+- [x] Step 2: Emotion wheel schema (7 → 41 → 82, en/hi/hinglish)
 - [ ] Step 3: Gold set (hand-labelled Hinglish)
 - [ ] Step 4: Zero-shot Gemini baseline
 - [ ] Step 5: Crisis classifier + test set

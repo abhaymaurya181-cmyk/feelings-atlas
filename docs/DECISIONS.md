@@ -19,3 +19,13 @@ One entry per service: *I need X because of constraint Y; the simpler option Z f
 - Base APIs (Resource Manager, Service Usage, IAM, STS, Storage) were enabled with `gcloud` once, because Terraform needs them to enable APIs at all.
 - State started local, then moved to the bucket it created (`terraform init -migrate-state`).
 - `google_project` has `deletion_policy = "PREVENT"`: destroy removes everything inside, not the project.
+
+## Emotion schema (Step 2)
+
+| Item | Decision |
+|---|---|
+| **3-level wheel as one JSON tree in git** | I need a single, versioned label space because labelling, training, evaluation and the API must agree on every class; a database table or per-script label lists fail because they drift apart and changes are not reviewed. |
+| **Path ids (`sad.lonely.isolated`)** | I need ids that are readable and unique even when a word repeats in the wheel (Embarrassed, Disappointed, Inferior, Overwhelmed each appear twice); numeric ids fail because nobody can review a label file full of numbers, and bare words collide. |
+| **Hierarchical consistency check** | I need every predicted path to respect parent → child because a flat 82-way classifier can return a tertiary that contradicts its core emotion; `is_consistent` makes that a testable rule for the model and the API. |
+| **Trilingual labels (en / hi / hinglish)** | Hinglish is a first-class language (hard rule 5), so labels must exist in the script users actually type. |
+| **No `crisis` node** | Safety must not depend on the emotion model's accuracy; crisis detection is its own high-recall classifier with its own gate. |

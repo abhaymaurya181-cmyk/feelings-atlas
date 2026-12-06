@@ -1,0 +1,1413 @@
+{
+  "schema_version": "1.0.0",
+  "name": "feelings-atlas-emotion-wheel",
+  "source": "Adapted from the Feelings Wheel (Gloria Willcox, 1982) in its common 3-ring version.",
+  "id_rules": [
+    "An id is the dot-joined path of keys from the core emotion down, e.g. sad.lonely.isolated.",
+    "Ids are permanent once released: never rename or reuse one. Change labels freely; retire an id by setting \"deprecated\": true.",
+    "The same word may appear twice in the wheel (e.g. Embarrassed); the full-path id keeps them distinct."
+  ],
+  "label_notes": [
+    "hi and hinglish labels are first drafts and must be reviewed by a native speaker while building the gold set.",
+    "sad.depressed is shown as 'Low' to avoid a clinical-sounding word; the product never diagnoses (hard rule 1).",
+    "Crisis is NOT a node in this tree: it is detected by a separate classifier that runs before emotion prediction."
+  ],
+  "roots": [
+    {
+      "id": "happy",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Happy",
+        "hi": "खुश",
+        "hinglish": "khush"
+      },
+      "children": [
+        {
+          "id": "happy.playful",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Playful",
+            "hi": "चंचल",
+            "hinglish": "masti mein"
+          },
+          "children": [
+            {
+              "id": "happy.playful.aroused",
+              "level": 3,
+              "parent": "happy.playful",
+              "label": {
+                "en": "Aroused",
+                "hi": "उत्तेजित",
+                "hinglish": "uttejit"
+              }
+            },
+            {
+              "id": "happy.playful.cheeky",
+              "level": 3,
+              "parent": "happy.playful",
+              "label": {
+                "en": "Cheeky",
+                "hi": "शरारती",
+                "hinglish": "shararati"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.content",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Content",
+            "hi": "संतुष्ट",
+            "hinglish": "santusht"
+          },
+          "children": [
+            {
+              "id": "happy.content.free",
+              "level": 3,
+              "parent": "happy.content",
+              "label": {
+                "en": "Free",
+                "hi": "आज़ाद",
+                "hinglish": "azaad"
+              }
+            },
+            {
+              "id": "happy.content.joyful",
+              "level": 3,
+              "parent": "happy.content",
+              "label": {
+                "en": "Joyful",
+                "hi": "आनंदित",
+                "hinglish": "bahut khush"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.interested",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Interested",
+            "hi": "दिलचस्पी",
+            "hinglish": "interest aa raha"
+          },
+          "children": [
+            {
+              "id": "happy.interested.curious",
+              "level": 3,
+              "parent": "happy.interested",
+              "label": {
+                "en": "Curious",
+                "hi": "जिज्ञासु",
+                "hinglish": "curious"
+              }
+            },
+            {
+              "id": "happy.interested.inquisitive",
+              "level": 3,
+              "parent": "happy.interested",
+              "label": {
+                "en": "Inquisitive",
+                "hi": "जानने को उत्सुक",
+                "hinglish": "jaanne ki ichha"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.proud",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Proud",
+            "hi": "गर्व",
+            "hinglish": "garv"
+          },
+          "children": [
+            {
+              "id": "happy.proud.successful",
+              "level": 3,
+              "parent": "happy.proud",
+              "label": {
+                "en": "Successful",
+                "hi": "सफल",
+                "hinglish": "safal"
+              }
+            },
+            {
+              "id": "happy.proud.confident",
+              "level": 3,
+              "parent": "happy.proud",
+              "label": {
+                "en": "Confident",
+                "hi": "आत्मविश्वासी",
+                "hinglish": "confident"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.accepted",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Accepted",
+            "hi": "अपनाया हुआ",
+            "hinglish": "apnaya hua"
+          },
+          "children": [
+            {
+              "id": "happy.accepted.respected",
+              "level": 3,
+              "parent": "happy.accepted",
+              "label": {
+                "en": "Respected",
+                "hi": "सम्मानित",
+                "hinglish": "izzat mili"
+              }
+            },
+            {
+              "id": "happy.accepted.valued",
+              "level": 3,
+              "parent": "happy.accepted",
+              "label": {
+                "en": "Valued",
+                "hi": "क़द्र की गई",
+                "hinglish": "kadar hui"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.powerful",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Powerful",
+            "hi": "ताक़तवर",
+            "hinglish": "taakatwar"
+          },
+          "children": [
+            {
+              "id": "happy.powerful.courageous",
+              "level": 3,
+              "parent": "happy.powerful",
+              "label": {
+                "en": "Courageous",
+                "hi": "साहसी",
+                "hinglish": "himmat wala"
+              }
+            },
+            {
+              "id": "happy.powerful.creative",
+              "level": 3,
+              "parent": "happy.powerful",
+              "label": {
+                "en": "Creative",
+                "hi": "रचनात्मक",
+                "hinglish": "creative"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.peaceful",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Peaceful",
+            "hi": "शांत",
+            "hinglish": "shaant"
+          },
+          "children": [
+            {
+              "id": "happy.peaceful.loving",
+              "level": 3,
+              "parent": "happy.peaceful",
+              "label": {
+                "en": "Loving",
+                "hi": "प्यार भरा",
+                "hinglish": "pyaar bhara"
+              }
+            },
+            {
+              "id": "happy.peaceful.thankful",
+              "level": 3,
+              "parent": "happy.peaceful",
+              "label": {
+                "en": "Thankful",
+                "hi": "आभारी",
+                "hinglish": "shukrguzaar"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.trusting",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Trusting",
+            "hi": "भरोसा",
+            "hinglish": "bharosa"
+          },
+          "children": [
+            {
+              "id": "happy.trusting.sensitive",
+              "level": 3,
+              "parent": "happy.trusting",
+              "label": {
+                "en": "Sensitive",
+                "hi": "संवेदनशील",
+                "hinglish": "sensitive"
+              }
+            },
+            {
+              "id": "happy.trusting.intimate",
+              "level": 3,
+              "parent": "happy.trusting",
+              "label": {
+                "en": "Intimate",
+                "hi": "क़रीबी",
+                "hinglish": "kareebi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "happy.optimistic",
+          "level": 2,
+          "parent": "happy",
+          "label": {
+            "en": "Optimistic",
+            "hi": "आशावादी",
+            "hinglish": "umeed se bhara"
+          },
+          "children": [
+            {
+              "id": "happy.optimistic.hopeful",
+              "level": 3,
+              "parent": "happy.optimistic",
+              "label": {
+                "en": "Hopeful",
+                "hi": "उम्मीद भरा",
+                "hinglish": "umeed"
+              }
+            },
+            {
+              "id": "happy.optimistic.inspired",
+              "level": 3,
+              "parent": "happy.optimistic",
+              "label": {
+                "en": "Inspired",
+                "hi": "प्रेरित",
+                "hinglish": "inspired"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sad",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Sad",
+        "hi": "उदास",
+        "hinglish": "udaas"
+      },
+      "children": [
+        {
+          "id": "sad.lonely",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Lonely",
+            "hi": "अकेला",
+            "hinglish": "akela"
+          },
+          "children": [
+            {
+              "id": "sad.lonely.isolated",
+              "level": 3,
+              "parent": "sad.lonely",
+              "label": {
+                "en": "Isolated",
+                "hi": "अलग-थलग",
+                "hinglish": "alag-thalag"
+              }
+            },
+            {
+              "id": "sad.lonely.abandoned",
+              "level": 3,
+              "parent": "sad.lonely",
+              "label": {
+                "en": "Abandoned",
+                "hi": "छोड़ दिया गया",
+                "hinglish": "chhod diya gaya"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sad.vulnerable",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Vulnerable",
+            "hi": "असुरक्षित",
+            "hinglish": "kamzor mehsoos"
+          },
+          "children": [
+            {
+              "id": "sad.vulnerable.victimised",
+              "level": 3,
+              "parent": "sad.vulnerable",
+              "label": {
+                "en": "Victimised",
+                "hi": "निशाना बनाया गया",
+                "hinglish": "nishana banaya gaya"
+              }
+            },
+            {
+              "id": "sad.vulnerable.fragile",
+              "level": 3,
+              "parent": "sad.vulnerable",
+              "label": {
+                "en": "Fragile",
+                "hi": "नाज़ुक",
+                "hinglish": "naazuk"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sad.despair",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Despair",
+            "hi": "निराशा",
+            "hinglish": "niraasha"
+          },
+          "children": [
+            {
+              "id": "sad.despair.grief",
+              "level": 3,
+              "parent": "sad.despair",
+              "label": {
+                "en": "Grief",
+                "hi": "ग़म",
+                "hinglish": "gham"
+              }
+            },
+            {
+              "id": "sad.despair.powerless",
+              "level": 3,
+              "parent": "sad.despair",
+              "label": {
+                "en": "Powerless",
+                "hi": "बेबस",
+                "hinglish": "bebas"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sad.guilty",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Guilty",
+            "hi": "दोषी",
+            "hinglish": "guilty"
+          },
+          "children": [
+            {
+              "id": "sad.guilty.ashamed",
+              "level": 3,
+              "parent": "sad.guilty",
+              "label": {
+                "en": "Ashamed",
+                "hi": "शर्मिंदा",
+                "hinglish": "sharminda"
+              }
+            },
+            {
+              "id": "sad.guilty.remorseful",
+              "level": 3,
+              "parent": "sad.guilty",
+              "label": {
+                "en": "Remorseful",
+                "hi": "पछतावा",
+                "hinglish": "pachhtava"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sad.depressed",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Low",
+            "hi": "मायूस",
+            "hinglish": "mayoos"
+          },
+          "children": [
+            {
+              "id": "sad.depressed.inferior",
+              "level": 3,
+              "parent": "sad.depressed",
+              "label": {
+                "en": "Inferior",
+                "hi": "कमतर",
+                "hinglish": "kamtar"
+              }
+            },
+            {
+              "id": "sad.depressed.empty",
+              "level": 3,
+              "parent": "sad.depressed",
+              "label": {
+                "en": "Empty",
+                "hi": "खालीपन",
+                "hinglish": "khaali khaali"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sad.hurt",
+          "level": 2,
+          "parent": "sad",
+          "label": {
+            "en": "Hurt",
+            "hi": "आहत",
+            "hinglish": "dil dukha"
+          },
+          "children": [
+            {
+              "id": "sad.hurt.embarrassed",
+              "level": 3,
+              "parent": "sad.hurt",
+              "label": {
+                "en": "Embarrassed",
+                "hi": "झेंप",
+                "hinglish": "embarrass"
+              }
+            },
+            {
+              "id": "sad.hurt.disappointed",
+              "level": 3,
+              "parent": "sad.hurt",
+              "label": {
+                "en": "Disappointed",
+                "hi": "निराश",
+                "hinglish": "disappoint"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disgusted",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Disgusted",
+        "hi": "घृणा",
+        "hinglish": "ghin aa rahi"
+      },
+      "children": [
+        {
+          "id": "disgusted.disapproving",
+          "level": 2,
+          "parent": "disgusted",
+          "label": {
+            "en": "Disapproving",
+            "hi": "नापसंद",
+            "hinglish": "pasand nahi"
+          },
+          "children": [
+            {
+              "id": "disgusted.disapproving.judgmental",
+              "level": 3,
+              "parent": "disgusted.disapproving",
+              "label": {
+                "en": "Judgmental",
+                "hi": "आलोचनात्मक",
+                "hinglish": "judge karna"
+              }
+            },
+            {
+              "id": "disgusted.disapproving.embarrassed",
+              "level": 3,
+              "parent": "disgusted.disapproving",
+              "label": {
+                "en": "Embarrassed",
+                "hi": "शर्मसार",
+                "hinglish": "sharam aana"
+              }
+            }
+          ]
+        },
+        {
+          "id": "disgusted.disappointed",
+          "level": 2,
+          "parent": "disgusted",
+          "label": {
+            "en": "Disappointed",
+            "hi": "मोहभंग",
+            "hinglish": "dil uth gaya"
+          },
+          "children": [
+            {
+              "id": "disgusted.disappointed.appalled",
+              "level": 3,
+              "parent": "disgusted.disappointed",
+              "label": {
+                "en": "Appalled",
+                "hi": "स्तब्ध",
+                "hinglish": "dang reh gaya"
+              }
+            },
+            {
+              "id": "disgusted.disappointed.revolted",
+              "level": 3,
+              "parent": "disgusted.disappointed",
+              "label": {
+                "en": "Revolted",
+                "hi": "घिन",
+                "hinglish": "ghin aayi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "disgusted.awful",
+          "level": 2,
+          "parent": "disgusted",
+          "label": {
+            "en": "Awful",
+            "hi": "बहुत बुरा",
+            "hinglish": "bahut bura"
+          },
+          "children": [
+            {
+              "id": "disgusted.awful.nauseated",
+              "level": 3,
+              "parent": "disgusted.awful",
+              "label": {
+                "en": "Nauseated",
+                "hi": "जी मचलना",
+                "hinglish": "ji machlana"
+              }
+            },
+            {
+              "id": "disgusted.awful.detestable",
+              "level": 3,
+              "parent": "disgusted.awful",
+              "label": {
+                "en": "Detestable",
+                "hi": "नफ़रत",
+                "hinglish": "nafrat"
+              }
+            }
+          ]
+        },
+        {
+          "id": "disgusted.repelled",
+          "level": 2,
+          "parent": "disgusted",
+          "label": {
+            "en": "Repelled",
+            "hi": "दूर हटना",
+            "hinglish": "door bhaagna"
+          },
+          "children": [
+            {
+              "id": "disgusted.repelled.horrified",
+              "level": 3,
+              "parent": "disgusted.repelled",
+              "label": {
+                "en": "Horrified",
+                "hi": "दहशत",
+                "hinglish": "dehshat"
+              }
+            },
+            {
+              "id": "disgusted.repelled.hesitant",
+              "level": 3,
+              "parent": "disgusted.repelled",
+              "label": {
+                "en": "Hesitant",
+                "hi": "झिझक",
+                "hinglish": "jhijhak"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angry",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Angry",
+        "hi": "गुस्सा",
+        "hinglish": "gussa"
+      },
+      "children": [
+        {
+          "id": "angry.let_down",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Let down",
+            "hi": "भरोसा टूटा",
+            "hinglish": "bharosa toota"
+          },
+          "children": [
+            {
+              "id": "angry.let_down.betrayed",
+              "level": 3,
+              "parent": "angry.let_down",
+              "label": {
+                "en": "Betrayed",
+                "hi": "धोखा",
+                "hinglish": "dhokha"
+              }
+            },
+            {
+              "id": "angry.let_down.resentful",
+              "level": 3,
+              "parent": "angry.let_down",
+              "label": {
+                "en": "Resentful",
+                "hi": "खुन्नस",
+                "hinglish": "khunnas"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.humiliated",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Humiliated",
+            "hi": "अपमानित",
+            "hinglish": "zaleel"
+          },
+          "children": [
+            {
+              "id": "angry.humiliated.disrespected",
+              "level": 3,
+              "parent": "angry.humiliated",
+              "label": {
+                "en": "Disrespected",
+                "hi": "बेइज़्ज़ती",
+                "hinglish": "beizzati"
+              }
+            },
+            {
+              "id": "angry.humiliated.ridiculed",
+              "level": 3,
+              "parent": "angry.humiliated",
+              "label": {
+                "en": "Ridiculed",
+                "hi": "मज़ाक उड़ाया",
+                "hinglish": "mazaak udaya"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.bitter",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Bitter",
+            "hi": "कड़वाहट",
+            "hinglish": "kadwahat"
+          },
+          "children": [
+            {
+              "id": "angry.bitter.indignant",
+              "level": 3,
+              "parent": "angry.bitter",
+              "label": {
+                "en": "Indignant",
+                "hi": "नाइंसाफ़ी पर गुस्सा",
+                "hinglish": "naainsaafi pe gussa"
+              }
+            },
+            {
+              "id": "angry.bitter.violated",
+              "level": 3,
+              "parent": "angry.bitter",
+              "label": {
+                "en": "Violated",
+                "hi": "हद पार की गई",
+                "hinglish": "had paar ki gayi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.mad",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Mad",
+            "hi": "बहुत गुस्सा",
+            "hinglish": "bahut gussa"
+          },
+          "children": [
+            {
+              "id": "angry.mad.furious",
+              "level": 3,
+              "parent": "angry.mad",
+              "label": {
+                "en": "Furious",
+                "hi": "आगबबूला",
+                "hinglish": "aag-babula"
+              }
+            },
+            {
+              "id": "angry.mad.jealous",
+              "level": 3,
+              "parent": "angry.mad",
+              "label": {
+                "en": "Jealous",
+                "hi": "जलन",
+                "hinglish": "jalan"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.aggressive",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Aggressive",
+            "hi": "आक्रामक",
+            "hinglish": "aggressive"
+          },
+          "children": [
+            {
+              "id": "angry.aggressive.provoked",
+              "level": 3,
+              "parent": "angry.aggressive",
+              "label": {
+                "en": "Provoked",
+                "hi": "भड़का हुआ",
+                "hinglish": "bhadka hua"
+              }
+            },
+            {
+              "id": "angry.aggressive.hostile",
+              "level": 3,
+              "parent": "angry.aggressive",
+              "label": {
+                "en": "Hostile",
+                "hi": "दुश्मनी",
+                "hinglish": "dushmani"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.frustrated",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Frustrated",
+            "hi": "झुंझलाहट",
+            "hinglish": "frustrate"
+          },
+          "children": [
+            {
+              "id": "angry.frustrated.infuriated",
+              "level": 3,
+              "parent": "angry.frustrated",
+              "label": {
+                "en": "Infuriated",
+                "hi": "तिलमिलाया",
+                "hinglish": "tilmila gaya"
+              }
+            },
+            {
+              "id": "angry.frustrated.annoyed",
+              "level": 3,
+              "parent": "angry.frustrated",
+              "label": {
+                "en": "Annoyed",
+                "hi": "चिढ़",
+                "hinglish": "chidh"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.distant",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Distant",
+            "hi": "दूर-दूर",
+            "hinglish": "door-door"
+          },
+          "children": [
+            {
+              "id": "angry.distant.withdrawn",
+              "level": 3,
+              "parent": "angry.distant",
+              "label": {
+                "en": "Withdrawn",
+                "hi": "कटा-कटा",
+                "hinglish": "kata-kata"
+              }
+            },
+            {
+              "id": "angry.distant.numb",
+              "level": 3,
+              "parent": "angry.distant",
+              "label": {
+                "en": "Numb",
+                "hi": "सुन्न",
+                "hinglish": "sunn"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry.critical",
+          "level": 2,
+          "parent": "angry",
+          "label": {
+            "en": "Critical",
+            "hi": "कमी निकालना",
+            "hinglish": "kami nikaalna"
+          },
+          "children": [
+            {
+              "id": "angry.critical.sceptical",
+              "level": 3,
+              "parent": "angry.critical",
+              "label": {
+                "en": "Sceptical",
+                "hi": "शक",
+                "hinglish": "shak"
+              }
+            },
+            {
+              "id": "angry.critical.dismissive",
+              "level": 3,
+              "parent": "angry.critical",
+              "label": {
+                "en": "Dismissive",
+                "hi": "अनदेखा करना",
+                "hinglish": "ignore karna"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fearful",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Fearful",
+        "hi": "डरा हुआ",
+        "hinglish": "dara hua"
+      },
+      "children": [
+        {
+          "id": "fearful.scared",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Scared",
+            "hi": "डर",
+            "hinglish": "darr"
+          },
+          "children": [
+            {
+              "id": "fearful.scared.helpless",
+              "level": 3,
+              "parent": "fearful.scared",
+              "label": {
+                "en": "Helpless",
+                "hi": "लाचार",
+                "hinglish": "lachaar"
+              }
+            },
+            {
+              "id": "fearful.scared.frightened",
+              "level": 3,
+              "parent": "fearful.scared",
+              "label": {
+                "en": "Frightened",
+                "hi": "घबराया हुआ",
+                "hinglish": "ghabraya hua"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fearful.anxious",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Anxious",
+            "hi": "चिंता",
+            "hinglish": "tension"
+          },
+          "children": [
+            {
+              "id": "fearful.anxious.overwhelmed",
+              "level": 3,
+              "parent": "fearful.anxious",
+              "label": {
+                "en": "Overwhelmed",
+                "hi": "सब कुछ ज़्यादा",
+                "hinglish": "sab kuch zyada"
+              }
+            },
+            {
+              "id": "fearful.anxious.worried",
+              "level": 3,
+              "parent": "fearful.anxious",
+              "label": {
+                "en": "Worried",
+                "hi": "फ़िक्र",
+                "hinglish": "fikar"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fearful.insecure",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Insecure",
+            "hi": "असुरक्षा",
+            "hinglish": "insecure"
+          },
+          "children": [
+            {
+              "id": "fearful.insecure.inadequate",
+              "level": 3,
+              "parent": "fearful.insecure",
+              "label": {
+                "en": "Inadequate",
+                "hi": "काफ़ी नहीं",
+                "hinglish": "kaafi nahi hoon"
+              }
+            },
+            {
+              "id": "fearful.insecure.inferior",
+              "level": 3,
+              "parent": "fearful.insecure",
+              "label": {
+                "en": "Inferior",
+                "hi": "कमतर",
+                "hinglish": "kamtar"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fearful.weak",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Weak",
+            "hi": "कमज़ोर",
+            "hinglish": "kamzor"
+          },
+          "children": [
+            {
+              "id": "fearful.weak.worthless",
+              "level": 3,
+              "parent": "fearful.weak",
+              "label": {
+                "en": "Worthless",
+                "hi": "बेकार",
+                "hinglish": "bekaar"
+              }
+            },
+            {
+              "id": "fearful.weak.insignificant",
+              "level": 3,
+              "parent": "fearful.weak",
+              "label": {
+                "en": "Insignificant",
+                "hi": "कोई मायने नहीं",
+                "hinglish": "koi matlab nahi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fearful.rejected",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Rejected",
+            "hi": "ठुकराया",
+            "hinglish": "reject"
+          },
+          "children": [
+            {
+              "id": "fearful.rejected.excluded",
+              "level": 3,
+              "parent": "fearful.rejected",
+              "label": {
+                "en": "Excluded",
+                "hi": "बाहर कर दिया",
+                "hinglish": "bahar kar diya"
+              }
+            },
+            {
+              "id": "fearful.rejected.persecuted",
+              "level": 3,
+              "parent": "fearful.rejected",
+              "label": {
+                "en": "Persecuted",
+                "hi": "सताया गया",
+                "hinglish": "sataya gaya"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fearful.threatened",
+          "level": 2,
+          "parent": "fearful",
+          "label": {
+            "en": "Threatened",
+            "hi": "ख़तरा",
+            "hinglish": "khatra"
+          },
+          "children": [
+            {
+              "id": "fearful.threatened.nervous",
+              "level": 3,
+              "parent": "fearful.threatened",
+              "label": {
+                "en": "Nervous",
+                "hi": "घबराहट",
+                "hinglish": "nervous"
+              }
+            },
+            {
+              "id": "fearful.threatened.exposed",
+              "level": 3,
+              "parent": "fearful.threatened",
+              "label": {
+                "en": "Exposed",
+                "hi": "सबके सामने",
+                "hinglish": "sabke saamne"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surprised",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Surprised",
+        "hi": "हैरान",
+        "hinglish": "hairaan"
+      },
+      "children": [
+        {
+          "id": "surprised.startled",
+          "level": 2,
+          "parent": "surprised",
+          "label": {
+            "en": "Startled",
+            "hi": "चौंका",
+            "hinglish": "chaunk gaya"
+          },
+          "children": [
+            {
+              "id": "surprised.startled.shocked",
+              "level": 3,
+              "parent": "surprised.startled",
+              "label": {
+                "en": "Shocked",
+                "hi": "सदमा",
+                "hinglish": "shock"
+              }
+            },
+            {
+              "id": "surprised.startled.dismayed",
+              "level": 3,
+              "parent": "surprised.startled",
+              "label": {
+                "en": "Dismayed",
+                "hi": "हक्का-बक्का",
+                "hinglish": "hakka-bakka"
+              }
+            }
+          ]
+        },
+        {
+          "id": "surprised.confused",
+          "level": 2,
+          "parent": "surprised",
+          "label": {
+            "en": "Confused",
+            "hi": "उलझन",
+            "hinglish": "confuse"
+          },
+          "children": [
+            {
+              "id": "surprised.confused.disillusioned",
+              "level": 3,
+              "parent": "surprised.confused",
+              "label": {
+                "en": "Disillusioned",
+                "hi": "भ्रम टूटा",
+                "hinglish": "bhram toota"
+              }
+            },
+            {
+              "id": "surprised.confused.perplexed",
+              "level": 3,
+              "parent": "surprised.confused",
+              "label": {
+                "en": "Perplexed",
+                "hi": "समझ नहीं आ रहा",
+                "hinglish": "samajh nahi aa raha"
+              }
+            }
+          ]
+        },
+        {
+          "id": "surprised.amazed",
+          "level": 2,
+          "parent": "surprised",
+          "label": {
+            "en": "Amazed",
+            "hi": "चकित",
+            "hinglish": "kamaal"
+          },
+          "children": [
+            {
+              "id": "surprised.amazed.astonished",
+              "level": 3,
+              "parent": "surprised.amazed",
+              "label": {
+                "en": "Astonished",
+                "hi": "हैरत",
+                "hinglish": "hairat"
+              }
+            },
+            {
+              "id": "surprised.amazed.awe",
+              "level": 3,
+              "parent": "surprised.amazed",
+              "label": {
+                "en": "Awe",
+                "hi": "अचंभा",
+                "hinglish": "achambha"
+              }
+            }
+          ]
+        },
+        {
+          "id": "surprised.excited",
+          "level": 2,
+          "parent": "surprised",
+          "label": {
+            "en": "Excited",
+            "hi": "उत्साहित",
+            "hinglish": "excited"
+          },
+          "children": [
+            {
+              "id": "surprised.excited.eager",
+              "level": 3,
+              "parent": "surprised.excited",
+              "label": {
+                "en": "Eager",
+                "hi": "बेसब्री",
+                "hinglish": "besabri"
+              }
+            },
+            {
+              "id": "surprised.excited.energetic",
+              "level": 3,
+              "parent": "surprised.excited",
+              "label": {
+                "en": "Energetic",
+                "hi": "जोश",
+                "hinglish": "josh"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bad",
+      "level": 1,
+      "parent": null,
+      "label": {
+        "en": "Bad",
+        "hi": "बुरा लगना",
+        "hinglish": "bura lag raha"
+      },
+      "children": [
+        {
+          "id": "bad.bored",
+          "level": 2,
+          "parent": "bad",
+          "label": {
+            "en": "Bored",
+            "hi": "ऊब",
+            "hinglish": "bore"
+          },
+          "children": [
+            {
+              "id": "bad.bored.indifferent",
+              "level": 3,
+              "parent": "bad.bored",
+              "label": {
+                "en": "Indifferent",
+                "hi": "फ़र्क नहीं पड़ता",
+                "hinglish": "farak nahi padta"
+              }
+            },
+            {
+              "id": "bad.bored.apathetic",
+              "level": 3,
+              "parent": "bad.bored",
+              "label": {
+                "en": "Apathetic",
+                "hi": "कुछ महसूस नहीं",
+                "hinglish": "kuch feel nahi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bad.busy",
+          "level": 2,
+          "parent": "bad",
+          "label": {
+            "en": "Busy",
+            "hi": "व्यस्त",
+            "hinglish": "busy"
+          },
+          "children": [
+            {
+              "id": "bad.busy.pressured",
+              "level": 3,
+              "parent": "bad.busy",
+              "label": {
+                "en": "Pressured",
+                "hi": "दबाव",
+                "hinglish": "pressure"
+              }
+            },
+            {
+              "id": "bad.busy.rushed",
+              "level": 3,
+              "parent": "bad.busy",
+              "label": {
+                "en": "Rushed",
+                "hi": "हड़बड़ी",
+                "hinglish": "jaldi-jaldi"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bad.stressed",
+          "level": 2,
+          "parent": "bad",
+          "label": {
+            "en": "Stressed",
+            "hi": "तनाव",
+            "hinglish": "stress"
+          },
+          "children": [
+            {
+              "id": "bad.stressed.overwhelmed",
+              "level": 3,
+              "parent": "bad.stressed",
+              "label": {
+                "en": "Overwhelmed",
+                "hi": "सब सिर पर",
+                "hinglish": "sab sar pe"
+              }
+            },
+            {
+              "id": "bad.stressed.out_of_control",
+              "level": 3,
+              "parent": "bad.stressed",
+              "label": {
+                "en": "Out of control",
+                "hi": "बेकाबू",
+                "hinglish": "control se bahar"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bad.tired",
+          "level": 2,
+          "parent": "bad",
+          "label": {
+            "en": "Tired",
+            "hi": "थका हुआ",
+            "hinglish": "thaka hua"
+          },
+          "children": [
+            {
+              "id": "bad.tired.sleepy",
+              "level": 3,
+              "parent": "bad.tired",
+              "label": {
+                "en": "Sleepy",
+                "hi": "नींद",
+                "hinglish": "neend aa rahi"
+              }
+            },
+            {
+              "id": "bad.tired.unfocused",
+              "level": 3,
+              "parent": "bad.tired",
+              "label": {
+                "en": "Unfocused",
+                "hi": "ध्यान भटका",
+                "hinglish": "focus nahi"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
