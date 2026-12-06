@@ -29,3 +29,13 @@ One entry per service: *I need X because of constraint Y; the simpler option Z f
 | **Hierarchical consistency check** | I need every predicted path to respect parent → child because a flat 82-way classifier can return a tertiary that contradicts its core emotion; `is_consistent` makes that a testable rule for the model and the API. |
 | **Trilingual labels (en / hi / hinglish)** | Hinglish is a first-class language (hard rule 5), so labels must exist in the script users actually type. |
 | **No `crisis` node** | Safety must not depend on the emotion model's accuracy; crisis detection is its own high-recall classifier with its own gate. |
+
+## Gold set (Step 3)
+
+| Item | Decision |
+|---|---|
+| **Blind human labelling (no Gemini pre-labels)** | I need gold labels independent of the model under test because Step 4 measures Gemini's zero-shot accuracy on this set; pre-filling Gemini's guesses and asking for ✅/❌ fails because people anchor on suggestions, which inflates Gemini's score and makes the baseline meaningless. |
+| **Offline single-file labeller** | I need a fast, private labelling loop because this is 200+ items by one person; a hosted tool (Label Studio, Vertex AI data labeling) fails the cost/complexity bar for one labeller and would send the text off-machine for no benefit. |
+| **Multi-label (main + up to 2)** | Real sentences often carry two feelings ("proud but going to miss her"); forcing one label fails because a correct top-3 prediction would be scored wrong. |
+| **Stopping at secondary allowed** | 82 tertiary classes with ~210 sentences gives ~2-3 examples each; metrics are reported at core and secondary level, tertiary only as "in top-3 paths". |
+| **Gold set is test-only** | Every metric depends on it; training on it (or tuning prompts on it repeatedly) leaks and overstates results. Prompt iteration in Step 4 uses a separate dev split. |

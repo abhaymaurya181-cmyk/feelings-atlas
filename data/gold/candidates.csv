@@ -1,0 +1,211 @@
+sentence_id,lang,source,text
+g001,hinglish,synthetic_claude_v1,"Hostel mein sab ghar chale gaye, main akela room mein baitha hoon"
+g002,hinglish,synthetic_claude_v1,Kisi ko call karne ka mann karta hai par kisko karun samajh nahi aata
+g003,en,synthetic_claude_v1,Everyone in the group chat is making plans and nobody tagged me
+g004,hi,synthetic_claude_v1,"आज पापा की बहुत याद आ रही है, एक साल हो गया"
+g005,hinglish,synthetic_claude_v1,Bhai ne shaadi ke baad baat karna hi band kar diya
+g006,hinglish,synthetic_claude_v1,Sab kuch hai life mein phir bhi andar se khaali khaali lagta hai
+g007,en,synthetic_claude_v1,I keep scrolling at 2am because the silence in my flat is too loud
+g008,hi,synthetic_claude_v1,"मैंने उसे बहुत बुरा बोल दिया, अब पछतावा हो रहा है"
+g009,hinglish,synthetic_claude_v1,"Presentation mein sabke saamne atak gaya, abhi tak sharam aa rahi hai"
+g010,hinglish,synthetic_claude_v1,"Itni mehnat ki thi, phir bhi promotion list mein naam nahi aaya"
+g011,en,synthetic_claude_v1,My dog died last week and the house feels wrong without him
+g012,hinglish,synthetic_claude_v1,"Doston ki shaadi ho rahi hai, sab settle ho rahe hain, main wahi ka wahi"
+g013,hi,synthetic_claude_v1,"मुझे लगता है मैं किसी काम का नहीं हूँ, सब मुझसे आगे निकल गए"
+g014,hinglish,synthetic_claude_v1,Breakup ko 3 mahine ho gaye par abhi bhi uski photo dekh leta hoon
+g015,en,synthetic_claude_v1,I moved to Bangalore for this job and I don't know a single person here
+g016,hinglish,synthetic_claude_v1,"Mummy ne phone pe pucha khana khaya, aur pata nahi kyun rona aa gaya"
+g017,hinglish,synthetic_claude_v1,"Usne mere message ka reply nahi kiya, seen karke chhod diya"
+g018,en,synthetic_claude_v1,I feel like I'm always the one reaching out first
+g019,hi,synthetic_claude_v1,बचपन का दोस्त अब बात करता है तो लगता है जैसे अजनबी हो
+g020,hinglish,synthetic_claude_v1,"Office mein lunch sab group mein karte hain, main desk pe hi kha leta hoon"
+g021,en,synthetic_claude_v1,I let my parents down by dropping out and I can't stop thinking about it
+g022,hinglish,synthetic_claude_v1,"Kuch karne ka mann nahi, bas pada rehta hoon din bhar"
+g023,hinglish,synthetic_claude_v1,"Sabko lagta hai main strong hoon, par main bhi thak gaya hoon andar se"
+g024,hi,synthetic_claude_v1,दादी के जाने के बाद घर पहले जैसा नहीं रहा
+g025,en,synthetic_claude_v1,I got rejected from every college I applied to
+g026,hinglish,synthetic_claude_v1,"Mere birthday pe kisi ne wish nahi kiya, phone check karta raha"
+g027,hinglish,synthetic_claude_v1,"Ghar wale bolte hain kuch kar nahi raha, sun sun ke bura lagta hai"
+g028,en,synthetic_claude_v1,"Sunday evenings are the worst, the loneliness just hits"
+g029,hinglish,synthetic_claude_v1,Woh time yaad aata hai jab college mein sab saath the
+g030,hi,synthetic_claude_v1,"मैंने अपने दोस्त का भरोसा तोड़ा, खुद को माफ़ नहीं कर पा रहा"
+g031,hinglish,synthetic_claude_v1,"Maine try kiya, sab kuch kiya, kuch bhi change nahi hota"
+g032,en,synthetic_claude_v1,Watched couples at the cafe and suddenly felt very alone
+g033,hinglish,synthetic_claude_v1,"Mera kamra hi meri duniya ban gaya hai, bahar nikalne ka mann nahi"
+g034,hinglish,synthetic_claude_v1,"Job gayi hai, ghar pe batane ki himmat nahi ho rahi"
+g035,en,synthetic_claude_v1,I feel so small next to my cousins who all have great jobs
+g036,hinglish,synthetic_claude_v1,"Itna kuch bolna tha usse, ab mauka hi nahi milega"
+g037,hi,synthetic_claude_v1,शाम होते ही मन भारी हो जाता है
+g038,hinglish,synthetic_claude_v1,"Phone mein 500 contacts hain, baat karne ke liye ek bhi nahi"
+g039,en,synthetic_claude_v1,I was really hoping she'd say yes
+g040,hinglish,synthetic_claude_v1,"Exam result dekh ke chup chaap baith gaya, kisi se baat nahi ki"
+g041,hinglish,synthetic_claude_v1,"Mere best friend ne meri baat sabko bata di, trust hi khatam"
+g042,en,synthetic_claude_v1,My manager took credit for my work in front of the whole team
+g043,hinglish,synthetic_claude_v1,"Har baar mujhe hi blame kar dete hain, chahe galti kisi ki bhi ho"
+g044,hi,synthetic_claude_v1,"उसने सबके सामने मेरा मज़ाक उड़ाया, मैं कुछ बोल नहीं पाया"
+g045,hinglish,synthetic_claude_v1,"Traffic mein 2 ghante, aur upar se boss ka call, dimaag kharab ho gaya"
+g046,en,synthetic_claude_v1,I'm so done with people who cancel at the last minute
+g047,hinglish,synthetic_claude_v1,"Bhai ko itni madad ki, aur aaj woh mujhe hi bhool gaya"
+g048,hinglish,synthetic_claude_v1,Usko promotion mila sirf isliye kyunki boss ka chamcha hai
+g049,hi,synthetic_claude_v1,"मेरी बात कोई सुनता ही नहीं, जैसे मैं हूँ ही नहीं"
+g050,en,synthetic_claude_v1,The landlord kept my deposit for no reason and won't pick up
+g051,hinglish,synthetic_claude_v1,"Woh ex ke saath ghoom rahi hai, jalan ho rahi hai bhai"
+g052,hinglish,synthetic_claude_v1,"Customer care wale 5 baar transfer kar chuke, ab bas"
+g053,en,synthetic_claude_v1,My dad still treats me like a kid in front of relatives
+g054,hinglish,synthetic_claude_v1,Itna gussa aa raha hai ki phone fek dun
+g055,hinglish,synthetic_claude_v1,"Group project mein kaam maine kiya, naam sabka aaya"
+g056,hi,synthetic_claude_v1,"रिश्तेदार हर बार शादी और सैलरी पूछते हैं, बहुत चिढ़ होती है"
+g057,en,synthetic_claude_v1,"I don't even feel angry anymore, I just stopped caring about them"
+g058,hinglish,synthetic_claude_v1,"Wifi phir se gaya, deadline aaj hai, kya mazaak hai"
+g059,en,synthetic_claude_v1,She promised she'd be there and she just didn't show up
+g060,hinglish,synthetic_claude_v1,Mujhe 'chhota' bolke baat kaat dete hain meeting mein
+g061,hinglish,synthetic_claude_v1,"Har cheez mein kami nikaalta hai mera roommate, kuch bhi karo"
+g062,hi,synthetic_claude_v1,"जो हुआ वो गलत था, और कोई कुछ नहीं कर रहा, ये नाइंसाफ़ी है"
+g063,en,synthetic_claude_v1,Honestly I don't believe a word my team lead says anymore
+g064,hinglish,synthetic_claude_v1,"Kisi ne mera lunch fridge se kha liya, teesri baar"
+g065,hinglish,synthetic_claude_v1,"Sab log mujhse kat ke rehte hain, toh main bhi ab door hi rehta hoon"
+g066,en,synthetic_claude_v1,He said it was a joke but it really wasn't funny
+g067,hinglish,synthetic_claude_v1,Mera bhai mere phone mein ghus ke chats padhta hai
+g068,hinglish,synthetic_claude_v1,Itne saal ki dosti aur usne ek second mein side le li
+g069,en,synthetic_claude_v1,Why do I have to explain myself to everyone all the time
+g070,hi,synthetic_claude_v1,मुझसे बिना पूछे मेरी ज़िंदगी के फ़ैसले ले लिए गए
+g071,hinglish,synthetic_claude_v1,Kal interview hai aur neend hi nahi aa rahi
+g072,en,synthetic_claude_v1,What if I never find someone and end up alone
+g073,hinglish,synthetic_claude_v1,"Layoffs ki news aa rahi hai, har din dar lagta hai mera number aayega"
+g074,hi,synthetic_claude_v1,"पापा की रिपोर्ट आनी है, बहुत चिंता हो रही है"
+g075,hinglish,synthetic_claude_v1,"Sab mujhse zyada smart lagte hain team mein, main fit hi nahi hota"
+g076,en,synthetic_claude_v1,I have so much on my plate I don't even know where to start
+g077,hinglish,synthetic_claude_v1,"Naye log milte hain toh ghabrahat hoti hai, kya bolun samajh nahi aata"
+g078,hinglish,synthetic_claude_v1,"Loan ki EMI kaise bharunga agle mahine, pata nahi"
+g079,en,synthetic_claude_v1,I feel like a fraud and someday everyone will find out
+g080,hinglish,synthetic_claude_v1,"Mujhe party mein bulaya hi nahi gaya, sabne photos daali"
+g081,hi,synthetic_claude_v1,मुझे लगता है मैं कुछ भी ठीक से नहीं कर सकता
+g082,hinglish,synthetic_claude_v1,"Gym jaane mein sharam aati hai, sab dekhenge"
+g083,en,synthetic_claude_v1,"Walking home alone late, someone was following me for a while"
+g084,hinglish,synthetic_claude_v1,"Shaadi ki baat chal rahi hai ghar pe, aur mujhe bahut darr lag raha hai"
+g085,en,synthetic_claude_v1,My heart races every time my phone rings with an unknown number
+g086,hinglish,synthetic_claude_v1,"Itna sab ek saath ho raha hai, sar phat raha hai"
+g087,hi,synthetic_claude_v1,"नया शहर, नई नौकरी, कोई जान-पहचान नहीं, घबराहट होती है"
+g088,hinglish,synthetic_claude_v1,Lagta hai main kisi ke liye matter hi nahi karta
+g089,en,synthetic_claude_v1,I'm scared to tell my parents I want to quit engineering
+g090,hinglish,synthetic_claude_v1,College mein sab mujhe group se bahar kar dete hain
+g091,hinglish,synthetic_claude_v1,"Kya hoga agar main fail ho gaya, sab kya bolenge"
+g092,en,synthetic_claude_v1,I don't feel good enough for her
+g093,hinglish,synthetic_claude_v1,"Boss ne kaha 'come to my cabin', tab se haath kaanp rahe hain"
+g094,hi,synthetic_claude_v1,सबके सामने बोलना पड़े तो आवाज़ ही नहीं निकलती
+g095,en,synthetic_claude_v1,"Bills, family, job, health, it's all too much at once"
+g096,hinglish,synthetic_claude_v1,"Kuch bhi kar lo, main hamesha second option hi rehta hoon"
+g097,hinglish,synthetic_claude_v1,"Doctor ne tests bole hain, Google karke aur darr gaya hoon"
+g098,en,synthetic_claude_v1,"Everyone saw my embarrassing video, I can't face them tomorrow"
+g099,hinglish,synthetic_claude_v1,"Akele raat ko ghar pe ajeeb awaazein aati hain, neend nahi aati"
+g100,hi,synthetic_claude_v1,मुझे डर है कि मैं अपने माँ-बाप की उम्मीदें पूरी नहीं कर पाऊँगा
+g101,hinglish,synthetic_claude_v1,"Aaj bahut time baad purane doston ke saath chai pi, maza aa gaya"
+g102,en,synthetic_claude_v1,"Finally got the offer letter, I can't stop smiling"
+g103,hinglish,synthetic_claude_v1,"Mummy ne mere liye favourite rajma chawal banaye, dil khush ho gaya"
+g104,hi,synthetic_claude_v1,"आज पहली बार 5 किलोमीटर दौड़ा, खुद पर गर्व है"
+g105,hinglish,synthetic_claude_v1,"Bhai ne randomly call karke bola 'proud of you', bas"
+g106,en,synthetic_claude_v1,"Sat by the lake this evening, everything felt calm"
+g107,hinglish,synthetic_claude_v1,"Team ne mera idea select kiya, sabne taarif ki"
+g108,en,synthetic_claude_v1,I'm so grateful my friend drove two hours just to see me
+g109,hinglish,synthetic_claude_v1,"Naya guitar seekh raha hoon, pehla gaana baja liya"
+g110,hi,synthetic_claude_v1,बहुत दिनों बाद चैन की नींद आई
+g111,hinglish,synthetic_claude_v1,"Kal se gym shuru kiya hai, lag raha hai sab theek ho jayega"
+g112,en,synthetic_claude_v1,My grandma laughed at my joke so hard she cried
+g113,hinglish,synthetic_claude_v1,"Office mein senior ne bola tumhare bina project nahi hota, accha laga"
+g114,en,synthetic_claude_v1,"Just booked my first solo trip, can't wait"
+g115,hinglish,synthetic_claude_v1,"Bahut din baad khud ke liye time nikala, bas aaram kiya"
+g116,hi,synthetic_claude_v1,दोस्त ने कहा कि मैं उसकी ज़िंदगी में बहुत मायने रखता हूँ
+g117,hinglish,synthetic_claude_v1,"Aaj kuch naya banaya, kitchen mein experiment successful raha"
+g118,en,synthetic_claude_v1,I spoke up in the meeting today and people actually listened
+g119,hinglish,synthetic_claude_v1,"Barish mein bike chalayi, bachpan yaad aa gaya, maza aaya"
+g120,en,synthetic_claude_v1,"I trust him completely, he's always had my back"
+g121,hinglish,synthetic_claude_v1,Sab kuch mushkil hai par lag raha hai aage accha hoga
+g122,hi,synthetic_claude_v1,"छोटे भाई का रिज़ल्ट आया, टॉप किया उसने"
+g123,hinglish,synthetic_claude_v1,"Aaj uss ladki se finally baat ki, bahut acchi rahi"
+g124,en,synthetic_claude_v1,"Fixed the bug I was stuck on for three days, feel unstoppable"
+g125,hinglish,synthetic_claude_v1,"Free hoon aaj, koi deadline nahi, kya feeling hai"
+g126,en,synthetic_claude_v1,"Reading about black holes all night, my mind is blown and I want to know more"
+g127,hinglish,synthetic_claude_v1,"Dost ki shaadi mein itna naacha, pair dukh rahe par dil khush"
+g128,hi,synthetic_claude_v1,पापा ने पहली बार कहा कि मुझ पर भरोसा है
+g129,hinglish,synthetic_claude_v1,"Video call pe purane hostel waale sab ek saath the, hasi nahi ruki"
+g130,en,synthetic_claude_v1,"Volunteered at the shelter today, felt really useful"
+g131,hinglish,synthetic_claude_v1,"Mujhe lagta hai ab main khud ko samajhne laga hoon, sukoon hai"
+g132,en,synthetic_claude_v1,That sunset from the terrace was something else
+g133,hinglish,synthetic_claude_v1,Apni pehli salary se mummy ke liye saree li
+g134,hinglish,synthetic_claude_v1,"Bhai log ne surprise party di, mujhe pata hi nahi tha"
+g135,en,synthetic_claude_v1,Started painting again after years and I'd forgotten how much I loved it
+g136,hinglish,synthetic_claude_v1,Itne saal baad school ka dost achanak metro mein mil gaya
+g137,en,synthetic_claude_v1,"Wait, she's moving to Canada? Since when?"
+g138,hinglish,synthetic_claude_v1,"Mujhe laga sab normal hai, aur usne bola resign kar raha hai, shock lag gaya"
+g139,hi,synthetic_claude_v1,"जिस पर सबसे ज़्यादा भरोसा था, वही ऐसा निकला, यकीन नहीं होता"
+g140,hinglish,synthetic_claude_v1,"Kya hi scene hai, samajh hi nahi aa raha kya ho raha hai"
+g141,en,synthetic_claude_v1,I got selected?? I didn't even think I'd clear round one
+g142,hinglish,synthetic_claude_v1,Bahut excited hoon kal trip pe ja rahe hain
+g143,en,synthetic_claude_v1,The northern lights video my friend sent left me speechless
+g144,hinglish,synthetic_claude_v1,Achanak se door bell baji aur peeche se dost chilla pade
+g145,hi,synthetic_claude_v1,"आज पता चला कि जो सोच रहा था सब ग़लत था, अजीब लग रहा है"
+g146,hinglish,synthetic_claude_v1,Itna paisa laga ke course kiya aur ab pata chala koi value nahi
+g147,en,synthetic_claude_v1,I'm so pumped for the match tonight
+g148,hinglish,synthetic_claude_v1,Maine socha nahi tha papa itna support karenge
+g149,en,synthetic_claude_v1,My code worked first try and I genuinely don't understand why
+g150,hinglish,synthetic_claude_v1,"Ek dum se sabne mujhe group se nikaal diya, kya hua samajh nahi aaya"
+g151,hi,synthetic_claude_v1,"मंदिर की सीढ़ियों से पूरा शहर दिख रहा था, देखते ही रह गया"
+g152,hinglish,synthetic_claude_v1,"Bhai, kal launch hai, bas kaise bhi raat kat jaye"
+g153,en,synthetic_claude_v1,"Rules changed overnight and nobody told us anything, I'm lost"
+g154,hinglish,synthetic_claude_v1,"Teacher ne mera naam lekar taarif ki, main toh hil gaya"
+g155,en,synthetic_claude_v1,Did not see that plot twist coming at all
+g156,hinglish,synthetic_claude_v1,"Kuch karne ka mann nahi, sab boring lag raha hai"
+g157,en,synthetic_claude_v1,Another weekend of doing nothing and feeling nothing
+g158,hinglish,synthetic_claude_v1,"Teen deadlines ek saath hain, saans lene ka time nahi"
+g159,hi,synthetic_claude_v1,"बहुत थक गया हूँ, नींद पूरी नहीं होती"
+g160,hinglish,synthetic_claude_v1,"Ghar, office, ghar, office, bas yahi chal raha hai"
+g161,en,synthetic_claude_v1,I can't focus on anything for more than five minutes
+g162,hinglish,synthetic_claude_v1,"Boss bolta hai sab urgent hai, kuch bhi urgent nahi lagta ab"
+g163,hinglish,synthetic_claude_v1,Kisi cheez se farak nahi padta yaar aajkal
+g164,en,synthetic_claude_v1,I'm running from one thing to the next all day
+g165,hi,synthetic_claude_v1,सब कुछ हाथ से निकलता जा रहा है
+g166,hinglish,synthetic_claude_v1,"Raat ko 3 baje tak phone, subah zombie ban ke office"
+g167,en,synthetic_claude_v1,Everything feels a bit meh lately
+g168,hinglish,synthetic_claude_v1,"Ghar ka kaam, office ka kaam, mummy ki dawai, sab mujhpe hai"
+g169,hinglish,synthetic_claude_v1,"Padhne baithta hoon, dimaag kahin aur chala jaata hai"
+g170,en,synthetic_claude_v1,Too many tabs open in my brain
+g171,hi,synthetic_claude_v1,दिन भर कुछ नहीं किया फिर भी थकान है
+g172,hinglish,synthetic_claude_v1,"Har cheez ka pressure hai, family se, office se, khud se"
+g173,en,synthetic_claude_v1,I'm just going through the motions
+g174,hinglish,synthetic_claude_v1,"Bas neend aa rahi hai, kuch aur nahi chahiye"
+g175,hinglish,synthetic_claude_v1,Kaam itna hai ki khana bhi jaldi jaldi kha raha hoon
+g176,en,synthetic_claude_v1,"Stuck in a loop, nothing new ever happens"
+g177,hi,synthetic_claude_v1,"हर तरफ़ से दबाव है, लगता है कंट्रोल खो रहा हूँ"
+g178,hinglish,synthetic_claude_v1,"Netflix pe 1 ghanta scroll kiya, kuch dekha bhi nahi"
+g179,en,synthetic_claude_v1,"My brain is foggy, I keep reading the same line"
+g180,hinglish,synthetic_claude_v1,"Life pause pe lag rahi hai, na accha na bura"
+g181,en,synthetic_claude_v1,"Back to back calls since 8am, haven't had water"
+g182,hinglish,synthetic_claude_v1,"Aaj phir 12 ghante kaam, weekend bhi gaya"
+g183,hi,synthetic_claude_v1,"कुछ भी करने का मन नहीं करता, सब बेकार लगता है"
+g184,hinglish,synthetic_claude_v1,Itna stress hai ki raat ko daant pees ke sota hoon
+g185,en,synthetic_claude_v1,"I don't care what we eat, whatever"
+g186,hinglish,synthetic_claude_v1,"Log itne fake hain, saamne kuch aur peeche kuch"
+g187,en,synthetic_claude_v1,The way he talks about women makes me sick
+g188,hinglish,synthetic_claude_v1,Office ki politics dekh ke ghin aati hai
+g189,hi,synthetic_claude_v1,उसने जो किया उसके बाद उसकी शक्ल भी नहीं देखनी
+g190,hinglish,synthetic_claude_v1,"Restaurant ke khane mein baal nikla, ulti aa gayi"
+g191,en,synthetic_claude_v1,I'm embarrassed to even be associated with that group
+g192,hinglish,synthetic_claude_v1,"Itna jhooth bolte hain neta, sun ke hi bura lagta hai"
+g193,en,synthetic_claude_v1,Seeing how they treated that stray dog was horrifying
+g194,hinglish,synthetic_claude_v1,"Woh log judge karte hain sabko kapdon se, pasand nahi aisa"
+g195,hi,synthetic_claude_v1,"रिश्वत लेते देखा उसे, मन खट्टा हो गया"
+g196,hinglish,synthetic_claude_v1,Mujhe uske paas jaane mein bhi hichkichahat hoti hai ab
+g197,en,synthetic_claude_v1,The comments under that post were disgusting
+g198,hinglish,synthetic_claude_v1,Mere hi dost ne meri ex ke baare mein ganda bola
+g199,hi,synthetic_claude_v1,इतनी गंदगी देखकर जी मचलने लगा
+g200,en,synthetic_claude_v1,I can't stand how smug he is about everything
+g201,hinglish,synthetic_claude_v1,"Dost ki shaadi mein sab khush the, main bhi hasa, par andar se akela tha"
+g202,en,synthetic_claude_v1,"Proud of my sister for moving abroad, but I'm going to miss her a lot"
+g203,hinglish,synthetic_claude_v1,"Naukri mili hai par ghar chhod ke jaana padega, samajh nahi aa raha kya feel karun"
+g204,hi,synthetic_claude_v1,"गुस्सा भी है और दुख भी, समझ नहीं आता किस बात पर ज़्यादा"
+g205,hinglish,synthetic_claude_v1,Theek hoon yaar
+g206,en,synthetic_claude_v1,It's fine. Whatever.
+g207,hinglish,synthetic_claude_v1,"Pata nahi kya feel kar raha hoon, bas ajeeb sa lag raha hai"
+g208,en,synthetic_claude_v1,Relieved the exam is over but nervous about the results
+g209,hinglish,synthetic_claude_v1,Usne sorry bola par ab pehle jaisa nahi lagta
+g210,hinglish,synthetic_claude_v1,Haha sab mast hai bro 🙂

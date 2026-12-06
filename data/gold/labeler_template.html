@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feelings Atlas · Gold set labeller</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --card: #ffffff; --ink: #1f2328; --muted: #6b7076; --line: #e3e1dc;
+    --accent: #2f6f6a; --accent-ink: #ffffff; --warn: #a15c00;
+    --happy: #d9a400; --sad: #4a74b5; --angry: #c4473a; --fearful: #6f5aa8;
+    --surprised: #1f9a8a; --bad: #7a7f87; --disgusted: #5f8a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181b; --card: #1f2226; --ink: #e8e6e3; --muted: #9aa0a6; --line: #33373c; --accent: #5fb3ab; --accent-ink: #0d1a19; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .progress { flex: 1; min-width: 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; gap: 12px; }
+  .sentence { font-size: 24px; line-height: 1.45; margin: 10px 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 12px; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.opt { text-align: left; min-width: 120px; }
+  button.opt small { display: block; color: var(--muted); font-size: 12px; line-height: 1.3; }
+  button.opt.sel { border-width: 2px; border-color: var(--c, var(--accent)); box-shadow: inset 4px 0 0 var(--c, var(--accent)); }
+  button.core { border-left: 4px solid var(--c); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.ghost { background: transparent; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 34px; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 4px 10px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px solid var(--c); font-size: 14px; }
+  .chip button { border: none; background: none; padding: 0 2px; color: var(--muted); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  .level { margin-top: 14px; }
+  label.tog { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  input[type=text] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 100%; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .warn { color: var(--warn); font-size: 14px; }
+  .done-banner { text-align: center; }
+  kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gold set labeller</h1>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <span class="count" id="count"></span>
+  <button class="ghost" id="jump">Next unlabelled</button>
+  <button id="export">Export CSV</button>
+  <label class="tog"><input type="file" id="import" accept=".csv" hidden><span class="hint" style="text-decoration:underline;cursor:pointer">Import CSV</span></label>
+</header>
+
+<main id="app"></main>
+
+<script>
+const DATA = /*__DATA__*/;
+const STORE = "feelings-atlas-gold-v1";
+
+// ---- tree helpers ----
+const nodes = {};
+(function walk(list) { for (const n of list) { nodes[n.id] = n; if (n.children) walk(n.children); } })(DATA.tree.roots);
+const coreOf = id => id.split(".")[0];
+const colorOf = id => `var(--${coreOf(id)})`;
+const pathOf = id => { const out = []; let cur = id; while (cur) { out.unshift(cur); cur = nodes[cur].parent; } return out; };
+const labelOf = id => nodes[id].label.en;
+
+// ---- deterministic shuffle so sentences are not grouped by emotion ----
+function shuffled(arr, seed) {
+  const a = arr.slice(); let s = seed;
+  const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const order = shuffled(DATA.sentences, 20261206);
+
+// ---- state ----
+let labels = {};
+let canStore = true;
+try { labels = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { canStore = false; labels = {}; }
+// Autosave in the browser; if storage is blocked, keep working and remind to export.
+const save = () => { if (!canStore) return; try { localStorage.setItem(STORE, JSON.stringify(labels)); } catch { canStore = false; } };
+let idx = Math.max(0, order.findIndex(s => !labels[s.sentence_id]));
+if (idx === -1) idx = 0;
+let draft = null;   // { feelings: [id,...], picking: id|null, confidence, skipped, note }
+
+function loadDraft() {
+  const s = order[idx]; const saved = labels[s.sentence_id];
+  draft = saved ? { ...saved, feelings: saved.feelings.slice(), picking: null }
+                : { feelings: [], picking: null, confidence: "sure", skipped: false, note: "" };
+  if (!draft.feelings.length && !draft.skipped) draft.picking = "";
+}
+
+// ---- render ----
+const app = document.getElementById("app");
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+    else if (k === "style") e.style.cssText = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+
+function optButton(id, { core = false } = {}) {
+  const n = nodes[id];
+  const selected = draft.picking != null && (draft.picking === id || draft.picking.startsWith(id + "."));
+  return el("button", {
+    class: `opt ${core ? "core" : ""} ${selected ? "sel" : ""}`, style: `--c:${colorOf(id)}`,
+    on: { click: () => pick(id) }
+  }, n.label.en, el("small", {}, `${n.label.hinglish} · ${n.label.hi}`));
+}
+
+function pick(id) {
+  const n = nodes[id];
+  if (n.level === 3) return commitFeeling(id);
+  draft.picking = id; render();
+}
+
+function commitFeeling(id) {
+  if (!draft.feelings.includes(id)) draft.feelings.push(id);
+  draft.picking = null; draft.skipped = false; render();
+}
+
+function render() {
+  const s = order[idx];
+  const done = order.filter(x => labels[x.sentence_id]).length;
+  document.getElementById("bar").style.width = `${(100 * done / order.length).toFixed(1)}%`;
+  document.getElementById("count").textContent = `${done} / ${order.length} labelled · #${idx + 1}`;
+
+  const crumbs = el("div", { class: "crumbs" },
+    draft.feelings.length ? draft.feelings.map((f, i) => el("span", { class: "chip", style: `--c:${colorOf(f)}` },
+      `${i === 0 ? "Main: " : "Also: "}${pathOf(f).map(labelOf).join(" › ")}`,
+      el("button", { title: "Remove", "aria-label": "Remove", on: { click: () => { draft.feelings.splice(i, 1); if (!draft.feelings.length) draft.picking = ""; render(); } } }, "×")))
+      : el("span", { class: "hint" }, draft.skipped ? "Marked as skipped" : "No feeling picked yet"));
+
+  let picker = null;
+  if (draft.picking != null) {
+    const levels = [el("div", { class: "grid" }, DATA.tree.roots.map(r => optButton(r.id, { core: true })))];
+    const path = draft.picking ? pathOf(draft.picking) : [];
+    if (path[0]) levels.push(el("div", { class: "level" }, el("h2", {}, `${labelOf(path[0])} → which kind?`),
+      el("div", { class: "grid" }, nodes[path[0]].children.map(c => optButton(c.id)))));
+    if (path[1]) levels.push(el("div", { class: "level" }, el("h2", {}, `${labelOf(path[1])} → more exactly? (optional)`),
+      el("div", { class: "grid" }, nodes[path[1]].children.map(c => optButton(c.id)),
+        el("button", { class: "ghost", on: { click: () => commitFeeling(path[1]) } }, `Just "${labelOf(path[1])}"`))));
+    if (path.length === 1) levels.push(el("div", { class: "level" },
+      el("button", { class: "ghost", on: { click: () => commitFeeling(path[0]) } }, `Just "${labelOf(path[0])}" (no finer choice fits)`)));
+    picker = el("div", { class: "card" }, el("h2", {}, draft.feelings.length ? "Add another feeling" : "Which feeling is this?"), ...levels,
+      draft.feelings.length ? el("div", { class: "level" }, el("button", { class: "ghost", on: { click: () => { draft.picking = null; render(); } } }, "Cancel")) : null);
+  }
+
+  const canAddMore = draft.feelings.length > 0 && draft.feelings.length < 3 && draft.picking == null;
+  const canSave = draft.feelings.length > 0 || draft.skipped;
+
+  app.replaceChildren(...[
+    canStore ? null : el("div", { class: "card warn" }, "Autosave is blocked in this browser view. Export CSV before closing, or open this file directly in Chrome/Firefox."),
+    el("div", { class: "card" },
+      el("div", { class: "meta" }, el("span", {}, s.sentence_id), el("span", {}, s.lang)),
+      el("div", { class: "sentence", lang: s.lang === "hi" ? "hi" : "en" }, s.text)),
+    el("div", { class: "card" }, el("h2", {}, "Your labels (first one = main feeling, up to 3)"), crumbs,
+      canAddMore ? el("div", { class: "level" }, el("button", { class: "ghost", on: { click: () => { draft.picking = ""; render(); } } }, "+ Add another feeling (optional)")) : null),
+    picker,
+    el("div", { class: "card" },
+      el("div", { class: "row" },
+        el("label", { class: "tog" }, el("input", { type: "radio", name: "conf", checked: draft.confidence === "sure", on: { change: () => { draft.confidence = "sure"; } } }), "Sure"),
+        el("label", { class: "tog" }, el("input", { type: "radio", name: "conf", checked: draft.confidence === "unsure", on: { change: () => { draft.confidence = "unsure"; } } }), "Not sure"),
+        el("span", { class: "spacer" }),
+        el("label", { class: "tog" }, el("input", { type: "checkbox", checked: draft.skipped, on: { change: e => { draft.skipped = e.target.checked; if (draft.skipped) { draft.feelings = []; draft.picking = null; } else draft.picking = ""; render(); } } }),
+          "Skip: sentence is unclear / unnatural")),
+      el("div", { class: "level" }, el("input", { type: "text", placeholder: "Note (optional): better wording, why unsure…", value: draft.note,
+        on: { input: e => { draft.note = e.target.value; } } }))),
+    el("div", { class: "row" },
+      el("button", { disabled: idx === 0, on: { click: () => go(idx - 1) } }, "← Back"),
+      el("span", { class: "spacer" }),
+      el("span", { class: "hint" }, el("kbd", {}, "Enter"), " save & next"),
+      el("button", { class: "primary", disabled: !canSave, on: { click: saveNext } }, "Save & next →")),
+    done === order.length ? el("div", { class: "card done-banner" }, el("strong", {}, "All done. "), "Click ", el("strong", {}, "Export CSV"), " and save it as data/gold/gold_labels.csv.") : null
+  ].filter(Boolean));
+}
+
+function saveNext() {
+  if (!(draft.feelings.length || draft.skipped)) return;
+  const s = order[idx];
+  labels[s.sentence_id] = { feelings: draft.feelings, confidence: draft.confidence, skipped: draft.skipped, note: draft.note.trim(), labeled_at: new Date().toISOString() };
+  save();
+  go(Math.min(idx + 1, order.length - 1));
+}
+function go(i) { idx = i; loadDraft(); render(); window.scrollTo({ top: 0 }); }
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); saveNext(); }
+});
+document.getElementById("jump").addEventListener("click", () => {
+  const i = order.findIndex(s => !labels[s.sentence_id]); if (i >= 0) go(i);
+});
+
+// ---- CSV ----
+const COLS = ["sentence_id", "lang", "text", "primary", "also_1", "also_2", "confidence", "skipped", "note", "labeled_at"];
+const esc = v => { v = String(v ?? ""); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+document.getElementById("export").addEventListener("click", () => {
+  const rows = [COLS.join(",")];
+  for (const s of DATA.sentences) {
+    const l = labels[s.sentence_id]; if (!l) continue;
+    rows.push([s.sentence_id, s.lang, s.text, l.feelings[0], l.feelings[1], l.feelings[2], l.confidence, l.skipped, l.note, l.labeled_at].map(esc).join(","));
+  }
+  const blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: "gold_labels.csv" }); a.click();
+});
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if (c !== "\r") cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+document.getElementById("import").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const [head, ...rows] = parseCSV(await file.text());
+  const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+  let n = 0;
+  for (const r of rows) {
+    const id = r[ix.sentence_id]; if (!id) continue;
+    const feelings = [r[ix.primary], r[ix.also_1], r[ix.also_2]].filter(f => f && nodes[f]);
+    labels[id] = { feelings, confidence: r[ix.confidence] || "sure", skipped: r[ix.skipped] === "true", note: r[ix.note] || "", labeled_at: r[ix.labeled_at] || "" };
+    n++;
+  }
+  save(); go(Math.max(0, order.findIndex(s => !labels[s.sentence_id]))); alert(`Imported ${n} labels.`);
+});
+
+loadDraft(); render();
+</script>
+</body>
+</html>
